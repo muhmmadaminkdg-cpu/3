@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataClone - Premium Residential Proxies</title>
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --bg-panel: #1f2833;
+            --bg-input: #2d3748;
+            --text-main: #c5c6c7;
+            --text-white: #ffffff;
+            --accent: #66fcf1;
+            --accent-hover: #45a29e;
+            --danger: #ff5f56;
+            --success: #27c93f;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+        
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        
+        /* Utilities */
+        .hidden { display: none !important; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { padding: 10px 20px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: var(--accent); color: var(--bg-dark); }
+        .btn-primary:hover { background: var(--text-white); }
+        .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+        .btn-outline:hover { background: var(--accent); color: var(--bg-dark); }
+        .text-accent { color: var(--accent); }
+        
+        /* Navigation */
+        header { background: rgba(11, 12, 16, 0.95); padding: 15px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #333; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text-white); }
+        .logo span { color: var(--accent); }
+        .nav-menu a { color: var(--text-main); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+        .nav-menu a:hover { color: var(--accent); }
+        
+        /* Pages Layout */
+        .page-section { padding: 60px 0; min-height: 80vh; }
+        
+        /* Hero */
+        .hero { text-align: center; padding: 100px 0; background: radial-gradient(circle at center, #1f2833 0%, #0b0c10 70%); }
+        .hero h1 { font-size: 3rem; color: var(--text-white); margin-bottom: 20px; }
+        .stats-grid { display: flex; justify-content: center; gap: 40px; margin-top: 50px; flex-wrap: wrap; }
+        .stat-box { text-align: center; }
+        .stat-num { font-size: 2rem; font-weight: bold; color: var(--accent); }
+
+        /* Forms (Login/Register) */
+        .auth-container { max-width: 400px; margin: 50px auto; background: var(--bg-panel); padding: 30px; border-radius: 10px; border: 1px solid #333; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; }
+        .form-group input { width: 100%; padding: 12px; background: var(--bg-input); border: 1px solid #444; color: white; border-radius: 5px; outline: none; }
+        .form-group input:focus { border-color: var(--accent); }
+        .auth-toggle { text-align: center; margin-top: 15px; font-size: 0.9rem; }
+        .auth-toggle a { color: var(--accent); cursor: pointer; }
+
+        /* Dashboard */
+        .dashboard-layout { display: grid; grid-template-columns: 250px 1fr; gap: 30px; margin-top: 30px; }
+        .sidebar { background: var(--bg-panel); padding: 20px; border-radius: 10px; height: fit-content; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 15px; }
+        .sidebar a { display: block; padding: 10px; color: var(--text-main); text-decoration: none; border-radius: 5px; cursor: pointer; }
+        .sidebar a.active, .sidebar a:hover { background: rgba(102, 252, 241, 0.1); color: var(--accent); }
+        
+        .dash-content { background: var(--bg-panel); padding: 30px; border-radius: 10px; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .balance-card { background: linear-gradient(45deg, #1f2833, #2d3748); padding: 20px; border-radius: 8px; border: 1px solid var(--accent); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Tables & Lists */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #333; }
+        th { color: var(--accent); font-size: 0.9rem; text-transform: uppercase; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        .status-active { color: var(--success); font-weight: bold; }
+        
+        /* Pricing Grid in Dashboard */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .price-card { background: var(--bg-input); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid transparent; cursor: pointer; transition: 0.3s; }
+        .price-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .price-amount { font-size: 1.5rem; color: var(--text-white); font-weight: bold; margin: 10px 0; }
+
+        /* Terminal */
+        .terminal { background: #1e1e1e; border-radius: 5px; padding: 15px; font-family: monospace; color: #ccc; margin-top: 20px; height: 200px; overflow-y: auto; border: 1px solid #333; }
+        .log-entry { margin-bottom: 5px; }
+        .log-success { color: var(--success); }
+        .log-info { color: var(--accent); }
+
+        /* Notifications */
+        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--success); color: white; padding: 15px 25px; border-radius: 5px; transform: translateY(100px); transition: 0.3s; z-index: 1000; }
+        .toast.show { transform: translateY(0); }
+        .toast.error { background: var(--danger); }
+
+        @media (max-width: 768px) {
+            .dashboard-layout { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Data<span>Clone</span></div>
+                <div class="nav-menu" id="publicNav">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#features">Fitur</a>
+                    <a href="#pricing">Harga</a>
+                    <a href="#" onclick="showPage('login')" class="btn btn-outline" style="padding: 5px 15px; margin-left: 15px;">Login</a>
+                </div>
+                <div class="nav-menu hidden" id="userNav">
+                    <span style="margin-right: 15px;">Halo, <span class="text-accent" id="usernameDisplay">User</span></span>
+                    <a href="#" onclick="logout()" class="btn btn-outline" style="padding: 5px 15px; border-color: var(--danger); color: var(--danger);">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="page-section">
+        <div class="container hero">
+            <h1>Residential Proxies <br> <span class="text-accent">Skala Enterprise</span></h1>
+            <p>Akses 150M+ IP di 195 negara. Cepat, Anonim, dan Terintegrasi API.</p>
+            <div style="margin-top: 30px;">
+                <button onclick="showPage('register')" class="btn btn-primary">Mulai Gratis</button>
+                <button onclick="scrollToPricing()" class="btn btn-outline">Lihat Harga</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-num">150M+</div><div>IP Addresses</div></div>
+                <div class="stat-box"><div class="stat-num">99.9%</div><div>Uptime</div></div>
+                <div class="stat-box"><div class="stat-num">24/7</div><div>Support</div></div>
+            </div>
+        </div>
+        
+        <div class="container" id="features" style="padding: 50px 20px;">
+            <h2 style="text-align: center; margin-bottom: 40px; color: white;">Kenapa DataClone?</h2>
+            <div class="pricing-grid">
+                <div class="price-card"><h3>⚡ Super Cepat</h3><p>Jaringan dedicated fiber optic.</p></div>
+                <div class="price-card"><h3>🌍 Global Cover</h3><p>Targetkan kota spesifik di mana saja.</p></div>
+                <div class="price-card"><h3>🔒 Aman</h3><p>No-logs policy ketat.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: LOGIN -->
+    <section id="login" class="page-section hidden">
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 20px; color: white;">Masuk</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" value="demo@dataclone.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" value="password123" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk ke Dashboard</button>
+            </form>
+            <div class="auth-toggle">
+                Belum punya akun? <a onclick="showPage('register')">Daftar disini</a>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: #666; text-align: center;">(Gunakan email/password apapun untuk demo)</p>
+        </div>
+    </section>
+
+    <!-- PAGE: REGISTER -->
+    <section id="register" class="page-section hidden">
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 20px; color: white;">Daftar Akun</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Buat Akun</button>
+            </form>
+            <div class="auth-toggle">
+                Sudah punya akun? <a onclick="showPage('login')">Masuk disini</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: DASHBOARD -->
+    <section id="dashboard" class="page-section hidden">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <ul>
+                        <li><a onclick="switchDashTab('overview')" id="nav-overview" class="active">📊 Ringkasan</a></li>
+                        <li><a onclick="switchDashTab('buy')" id="nav-buy">💳 Beli Paket</a></li>
+                        <li><a onclick="switchDashTab('proxies')" id="nav-proxies">🌐 Daftar Proxy</a></li>
+                        <li><a onclick="switchDashTab('api')" id="nav-api">🛠️ Dokumentasi API</a></li>
+                        <li><a onclick="switchDashTab('settings')" id="nav-settings">⚙️ Pengaturan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Content Area -->
+                <div class="dash-content">
+                    
+                    <!-- Tab: Overview -->
+                    <div id="tab-overview">
+                        <div class="dash-header">
+                            <h2>Ringkasan Akun</h2>
+                            <button class="btn btn-outline" onclick="showToast('Fitur top up belum terhubung gateway nyata.')">Top Up Saldo</button>
+                        </div>
+                        <div class="balance-card">
+                            <div>
+                                <div style="font-size: 0.9rem; color: #aaa;">Sisa Saldo</div>
+                                <div style="font-size: 2rem; font-weight: bold; color: white;" id="userBalance">$0.00</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 0.9rem; color: #aaa;">Bandwidth Terpakai</div>
+                                <div style="font-size: 1.2rem; font-weight: bold; color: var(--accent);" id="userUsage">0 GB</div>
+                            </div>
+                        </div>
+                        <h3>Aktivitas Terakhir</h3>
+                        <table>
+                            <thead><tr><th>Tanggal</th><th>Aktivitas</th><th>Status</th><th>Jumlah</th></tr></thead>
+                            <tbody id="activityTable">
+                                <tr><td>-</td><td>Belum ada aktivitas</td><td>-</td><td>-</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tab: Buy -->
+                    <div id="tab-buy" class="hidden">
+                        <div class="dash-header"><h2>Beli Bandwidth</h2></div>
+                        <p style="margin-bottom: 20px;">Pilih paket bandwidth. Saldo akan bertambah otomatis setelah "pembayaran" berhasil.</p>
+                        <div class="pricing-grid">
+                            <div class="price-card" onclick="buyPackage(15, 10)">
+                                <h3>Starter</h3>
+                                <div class="price-amount">$15</div>
+                                <p>10 GB Data</p>
+                                <small>$1.5/GB</small>
+                            </div>
+                            <div class="price-card" onclick="buyPackage(45, 50)">
+                                <h3>Pro</h3>
+                                <div class="price-amount">$45</div>
+                                <p>50 GB Data</p>
+                                <small>$0.9/GB</small>
+                            </div>
+                            <div class="price-card" onclick="buyPackage(90, 150)">
+                                <h3>Business</h3>
+                                <div class="price-amount">$90</div>
+                                <p>150 GB Data</p>
+                                <small>$0.6/GB</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Proxies -->
+                    <div id="tab-proxies" class="hidden">
+                        <div class="dash-header">
+                            <h2>Proxy Aktif</h2>
+                            <button class="btn btn-primary" onclick="generateNewProxy()">+ Generate Proxy Baru</button>
+                        </div>
+                        <div style="background: #2d3748; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                            <strong>Gateway Utama:</strong> <span class="text-accent">gate.dataclone.com:8080</span><br>
+                            <small>Gunakan username/password dari tabel di bawah untuk autentikasi.</small>
+                        </div>
+                        <table>
+                            <thead><tr><th>IP Address</th><th>Port</th><th>Lokasi</th><th>Username</th><th>Password</th><th>Aksi</th></tr></thead>
+                            <tbody id="proxyList">
+                                <!-- JS will populate -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tab: API -->
+                    <div id="tab-api" class="hidden">
+                        <div class="dash-header"><h2>Dokumentasi API</h2></div>
+                        <p>Gunakan endpoint berikut untuk menarik proxy secara dinamis.</p>
+                        <div class="terminal" id="apiTerminal">
+                            <div class="log-entry log-info"># Contoh Request cURL</div>
+                            <div class="log-entry">curl -x gate.dataclone.com:8080 --proxy-user user:pass https://api.ipify.org</div>
+                            <br>
+                            <div class="log-entry log-info"># Response JSON</div>
+                            <div class="log-entry">{ "ip": "192.168.x.x", "country": "US" }</div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Settings -->
+                    <div id="tab-settings" class="hidden">
+                        <div class="dash-header"><h2>Pengaturan Akun</h2></div>
+                        <div class="form-group">
+                            <label>Ganti Password</label>
+                            <input type="password" placeholder="Password baru">
+                        </div>
+                        <button class="btn btn-primary" onclick="showToast('Password berhasil diubah (Simulasi)')">Simpan Perubahan</button>
+                        <hr style="border: 0; border-top: 1px solid #333; margin: 30px 0;">
+                        <button class="btn" style="background: var(--danger); color: white;" onclick="logout()">Hapus Akun</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Pesan Notifikasi</div>
+
+    <script>
+        // --- STATE MANAGEMENT (SIMULASI DATABASE) ---
+        let state = {
+            isLoggedIn: false,
+            user: { name: 'Guest', balance: 0.00, usage: 0 },
+            proxies: []
+        };
+
+        // --- NAVIGATION LOGIC ---
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            
+            // Show target page
+            if(pageId === 'dashboard') {
+                if(!state.isLoggedIn) {
+                    showToast('Silakan login terlebih dahulu!', true);
+                    showPage('login');
+                    return;
+                }
+                updateDashboardUI();
+            }
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Toggle Nav Bars
+            if(state.isLoggedIn) {
+                document.getElementById('publicNav').classList.add('hidden');
+                document.getElementById('userNav').classList.remove('hidden');
+            } else {
+                document.getElementById('publicNav').classList.remove('hidden');
+                document.getElementById('userNav').classList.add('hidden');
+            }
+            window.scrollTo(0,0);
+        }
+
+        function scrollToPricing() {
+            document.getElementById('pricing').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // --- AUTH LOGIC ---
+        function handleLogin(e) {
+            e.preventDefault();
+            // Simulasi login sukses
+            state.isLoggedIn = true;
+            state.user.name = "Demo User";
+            state.user.balance = 0.00; // Mulai dari 0
+            document.getElementById('usernameDisplay').innerText = state.user.name;
+            showToast('Login Berhasil! Selamat datang.');
+            showPage('dashboard');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showToast('Registrasi Berhasil! Silakan login.');
+            showPage('login');
+        }
+
+        function logout() {
+            state.isLoggedIn = false;
+            state.proxies = []; // Reset proxies
+            showToast('Anda telah logout.');
+            showPage('home');
+        }
+
+        // --- DASHBOARD LOGIC ---
+        function switchDashTab(tabName) {
+            // Hide all tabs
+            ['overview', 'buy', 'proxies', 'api', 'settings'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`nav-${t}`).classList.remove('active');
+            });
+            // Show selected
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+        }
+
+        function updateDashboardUI() {
+            document.getElementById('userBalance').innerText = `$${state.user.balance.toFixed(2)}`;
+            document.getElementById('userUsage').innerText = `${state.user.usage} GB`;
+            renderProxyList();
+        }
+
+        function buyPackage(price, gb) {
+            if(confirm(`Beli ${gb}GB seharga $${price}? (Ini simulasi, tidak ada uang asli yang ditarik)`)) {
+                state.user.balance += 0; // Dalam sistem nyata, saldo berkurang. Di sini kita anggap langsung dapat akses.
+                state.user.usage += gb; // Simulasi bandwidth bertambah
+                showToast(`Pembelian Berhasil! ${gb}GB ditambahkan.`);
+                
+                // Add to activity log
+                const tbody = document.getElementById('activityTable');
+                const row = `<tr><td>${new Date().toLocaleDateString()}</td><td>Pembelian Paket ${gb}GB</td><td class="status-active">Sukses</td><td>$${price}</td></tr>`;
+                tbody.innerHTML = row + tbody.innerHTML;
+                
+                updateDashboardUI();
+                switchDashTab('overview');
+            }
+        }
+
+        function generateNewProxy() {
+            if(state.user.usage <= 0) {
+                showToast('Anda tidak memiliki bandwidth! Silakan beli paket.', true);
+                return;
+            }
+
+            const countries = ['US', 'ID', 'SG', 'UK', 'DE', 'JP'];
+            const randomCountry = countries[Math.floor(Math.random() * countries.length)];
+            const ip = `${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+            const port = Math.floor(Math.random() * 60000) + 1000;
+            const pass = Math.random().toString(36).slice(-8);
+
+            const newProxy = { ip, port, country: randomCountry, user: `user-${Math.floor(Math.random()*1000)}`, pass: pass };
+            state.proxies.unshift(newProxy);
+            
+            renderProxyList();
+            showToast('Proxy baru berhasil dibuat!');
+        }
+
+        function renderProxyList() {
+            const tbody = document.getElementById('proxyList');
+            if(state.proxies.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Belum ada proxy. Generate satu!</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = state.proxies.map(p => `
+                <tr>
+                    <td class="text-accent">${p.ip}</td>
+                    <td>${p.port}</td>
+                    <td>${p.country}</td>
+                    <td>${p.user}</td>
+                    <td>${p.pass}</td>
+                    <td><button class="btn btn-outline" style="padding: 2px 10px; font-size: 0.8rem;" onclick="navigator.clipboard.writeText('${p.ip}:${p.port}')">Copy</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // --- UTILS ---
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = isError ? 'toast error show' : 'toast show';
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Init
+        showPage('home');
+    </script>
+</body>
+</html>
